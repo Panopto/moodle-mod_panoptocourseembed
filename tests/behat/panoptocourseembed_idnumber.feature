@@ -22,6 +22,7 @@ Feature: Set panoptocourseembed ID Number
       | panoptocourseembed    | C1     | 1       | Panoptocourseembed with ID number set | C1PANOPTOCOURSEEMBED1 |
     And the following config values are set as admin:
       | automatic_operation_target_server | test.panopto.example | block_panopto |
+      | print_log_to_file                 | 1                    | block_panopto |
     And the following "mod_lti > tool types" exist:
       | name    | baseurl                                           | tooldomain           | state | lti_customparameters        |
       | Panopto | https://test.panopto.example/Panopto/LTI/LTI.aspx | test.panopto.example |     1 | panopto_course_embed_tool=1 |
