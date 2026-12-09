@@ -17,9 +17,14 @@ Feature: Set panoptocourseembed ID Number
       | user     | course | role           |
       | teacher  | C1     | editingteacher |
       | student  | C1     | student        |
-      And the following "activities" exist:
-      | activity              | course | section | intro                                 | idnumber |
+    And the following "activities" exist:
+      | activity              | course | section | intro                                 | idnumber              |
       | panoptocourseembed    | C1     | 1       | Panoptocourseembed with ID number set | C1PANOPTOCOURSEEMBED1 |
+    And the following config values are set as admin:
+      | automatic_operation_target_server | test.panopto.example | block_panopto |
+    And the following "mod_lti > tool types" exist:
+      | name    | baseurl                                           | tooldomain           | state | lti_customparameters        |
+      | Panopto | https://test.panopto.example/Panopto/LTI/LTI.aspx | test.panopto.example |     1 | panopto_course_embed_tool=1 |
 
     When I log in as "teacher"
     And I am on "Test" course homepage with editing mode on

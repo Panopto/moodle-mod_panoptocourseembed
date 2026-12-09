@@ -20,6 +20,11 @@ Feature: Check panoptocourseembed visibility works
       | activity              | course | section | intro                       | idnumber | visible |
       | panoptocourseembed    | C1     | 1       | Swanky panoptocourseembed   | 1        | 1       |
       | panoptocourseembed    | C1     | 1       | Swanky panoptocourseembed 2 | 2        | 0       |
+    And the following config values are set as admin:
+      | automatic_operation_target_server | test.panopto.example | block_panopto |
+    And the following "mod_lti > tool types" exist:
+      | name    | baseurl                                           | tooldomain           | state | lti_customparameters        |
+      | Panopto | https://test.panopto.example/Panopto/LTI/LTI.aspx | test.panopto.example |     1 | panopto_course_embed_tool=1 |
 
   Scenario: Hidden panoptocourseembed activity should be show as hidden.
     Given I log in as "teacher"
